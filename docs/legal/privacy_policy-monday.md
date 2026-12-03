@@ -1,6 +1,6 @@
 # Privacy Policy for CTMS Container Tracker (monday.com App)
 
-**Last Updated:** October 27, 2026
+**Last Updated:** December 3, 2026
 
 Container Tracker has created this Privacy Policy to explain how we collect, use, and share information when you install and use the CTMS Container Tracker app on your monday.com account. By using this App, you agree to the collection and use of information in accordance with this policy.
 
@@ -55,7 +55,7 @@ We store data on secure servers provided by Microsoft Azure. Data is encrypted i
 *   **While Installed:** Your tracking data is stored for as long as the App is installed on your account.
 *   **Uninstalling:** When you uninstall the App, we stop tracking your containers. If you install it again within 7 days, tracking resumes where it stopped.
 *   **Automatic Deletion:** 7 days after you uninstall the App, we permanently delete all data associated with your account (tracking data, item links, automation subscriptions and plan usage), within 10 days of the uninstall at the latest. The automations on your boards stay in monday.com until you delete them.
-*   **Logs:** Our technical logs hold request metadata (such as the account ID and container numbers) for troubleshooting and are deleted after 30 days.
+*   **Logs:** Our technical logs hold request metadata (such as the account ID and container numbers) for troubleshooting and security investigations and are deleted after 61 days.
 *   **Summaries and Screenshots:** Data sent for a summary or a screenshot import is not retained by the AI provider for model training and is not stored by us after the request. The tracking events you choose to save are stored with your tracking history.
 *   **Export or Deletion on Request:** You can request a copy of your data, or the deletion of your account and all associated data, at any time at **support@get-ctms.com**. We process deletion requests within 3 business days.
 
