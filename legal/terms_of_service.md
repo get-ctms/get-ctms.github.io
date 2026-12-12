@@ -42,6 +42,12 @@ When you use the CTMS connector, the assistant app (not Container Tracker) write
 *   The assistant app is provided by a third party (for Claude: Anthropic; for ChatGPT: OpenAI) under its own terms. We don't control it and are not responsible for it.
 *   The connector account is separate from your accounts on other surfaces of the Service, and its plan applies only to it.
 
+### Zoho CRM extension
+The Container Tracker extension for Zoho CRM is licensed to you by Container Tracker, not by Zoho.
+*   Zoho is not a party to these Terms. It is not responsible for the extension, for its support or for claims about it. Contact us for support.
+*   Zoho is not responsible for the privacy, security or integrity of the data we collect through the extension. Our Privacy Policy (section 1.J) says what we collect and how we use it.
+*   Your use of Zoho CRM and the Zoho Marketplace is under your own agreement with Zoho.
+
 ## 4. User Obligations
 
 You agree not to:
