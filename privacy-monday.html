@@ -9,9 +9,6 @@
     <link rel="canonical" href="https://get-ctms.com/privacy-monday.html">
     <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
 
-    <!-- This small script converts Markdown to HTML automatically -->
-    <script type="module" src="https://cdn.jsdelivr.net/gh/zerodevx/zero-md@2/dist/zero-md.min.js"></script>
-
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -53,6 +50,22 @@
             box-sizing: border-box;
         }
 
+        /* Policy text */
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+            margin-top: 1.5em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main p {
+            margin-bottom: 1em;
+        }
+
         /* Footer Style */
         footer {
             border-top: 1px solid #eee;
@@ -80,36 +93,64 @@
     </header>
 
     <main>
-        <!-- 
-           Points to the monday.com-specific Privacy Policy
-        -->
-        <zero-md src="docs/legal/privacy_policy-monday.md">
-            <template>
-                <!-- This styles the Markdown content specifically -->
-                <style>
-                    h1,
-                    h2,
-                    h3 {
-                        color: #2c3e50;
-                        margin-top: 1.5em;
-                    }
-
-                    a {
-                        color: #007bff;
-                    }
-
-                    code {
-                        background: #f4f4f4;
-                        padding: 2px 5px;
-                        border-radius: 3px;
-                    }
-
-                    p {
-                        margin-bottom: 1em;
-                    }
-                </style>
-            </template>
-        </zero-md>
+        <!-- Static copy of docs/legal/privacy_policy-monday.md: update both together -->
+        <!--email_off-->
+<h1>Privacy Policy for CTMS Container Tracker (monday.com App)</h1>
+<p><strong>Last Updated:</strong> December 3, 2026</p>
+<p>Container Tracker has created this Privacy Policy to explain how we collect, use, and share information when you install and use the CTMS Container Tracker app on your monday.com account. By using this App, you agree to the collection and use of information in accordance with this policy.</p>
+<h2>1. Information We Collect</h2>
+<h3>A. Account Information</h3>
+<p>When you install the App, monday.com tells us your <strong>account ID</strong>. It identifies your account in our system. We do <strong>not</strong> store your name, email address, or the names or emails of your team members. monday.com includes the installing user&#39;s name, email and country in the install notification; we use it only to verify the request and do not store it.</p>
+<h3>B. Tracking Data</h3>
+<p>To provide the tracking service, we store:</p>
+<ul>
+<li><strong>Container Numbers and Carriers:</strong> The containers you track and their shipping lines. The App reads the container number (and, if you pick one, the carrier column) of the item on which the automation runs.</li>
+<li><strong>Item Links:</strong> The IDs of the boards and items a container belongs to, so we can update the right item. We store IDs only, not item names or other column values.</li>
+<li><strong>Automation Subscriptions:</strong> When you turn on the &quot;When CTMS finds a new event&quot; automation, monday.com gives us an address to notify your board; we store it with the board ID until you turn the automation off or the App&#39;s data is deleted.</li>
+<li><strong>Tracking Events:</strong> The milestones we collect from the carriers, and the events you add yourself (manually or by importing a screenshot).</li>
+<li><strong>Plan Usage:</strong> Your plan and usage counts (for example, how many containers you track and how many credits you use).</li>
+</ul>
+<h3>C. Board Data We Write</h3>
+<p>The App writes the tracking status, ETA and, if you choose, the last event of a container into the columns you pick in the automation. It does not read or change other columns, boards, files, or users.</p>
+<h3>D. Website Analytics</h3>
+<p>Our website (get-ctms.com) uses Cloudflare Web Analytics to count page visits. It does not use cookies, does not track you across sites and does not collect personal information such as your name or email address. It records aggregated data such as the page visited, the referring website, the country and the browser type.</p>
+<h2>2. How We Use Your Information</h2>
+<ul>
+<li><strong>Service Provision:</strong> To process container numbers and retrieve tracking status from shipping lines.</li>
+<li><strong>Board Updates:</strong> To write status and ETA to your items when a carrier reports something new.</li>
+<li><strong>Authentication:</strong> To verify, through tokens signed by monday.com, that requests come from your account. We do not store monday.com access tokens.</li>
+<li><strong>Plans and Limits:</strong> To apply the limits of your plan. We read your current plan from monday.com.</li>
+<li><strong>Improvement:</strong> To monitor the performance of the App and fix technical issues.</li>
+<li><strong>Summaries and Screenshot Import:</strong> To provide optional summaries and screenshot import upon your specific request.</li>
+</ul>
+<h2>3. Contacting You</h2>
+<p>We do not send you emails or other messages. We have no contact data for you unless you email us; we then use your email address only to answer you.</p>
+<h2>4. Data Sharing, Transfer, and Disclosure</h2>
+<p>We do not sell, rent, or trade your data. We only share, transfer, or disclose your information to third parties in the following limited circumstances:</p>
+<ul>
+<li><strong>Microsoft Azure:</strong> Your account ID and tracking data are stored on our backend infrastructure hosted on Microsoft Azure (North Europe region) to provide the core tracking service.</li>
+<li><strong>Google Vertex AI / Gemini:</strong> We transfer specific data (container history or user-provided screenshots) to Google&#39;s enterprise AI services only when you explicitly request a summary or a screenshot import. This data is processed to provide the requested output and is not used to train global models.</li>
+<li><strong>Shipping Carriers:</strong> Container numbers are shared with public shipping line websites and APIs to retrieve current status updates.</li>
+<li><strong>monday.com:</strong> We read your account&#39;s plan from monday.com and write tracking values to your board through the monday.com API. Billing for paid plans is handled entirely by monday.com.</li>
+<li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or a government agency).</li>
+</ul>
+<h2>5. Data Security</h2>
+<p>We store data on secure servers provided by Microsoft Azure. Data is encrypted in transit (TLS 1.2 or higher) and at rest (Azure Storage encryption, AES-256). App secrets are kept in protected application settings, not in our source code. However, remember that no method of transmission over the internet or method of electronic storage is 100% secure.</p>
+<h2>6. Data Retention and Deletion</h2>
+<ul>
+<li><strong>While Installed:</strong> Your tracking data is stored for as long as the App is installed on your account.</li>
+<li><strong>Uninstalling:</strong> When you uninstall the App, we stop tracking your containers. If you install it again within 7 days, tracking resumes where it stopped.</li>
+<li><strong>Automatic Deletion:</strong> 7 days after you uninstall the App, we permanently delete all data associated with your account (tracking data, item links, automation subscriptions and plan usage), within 10 days of the uninstall at the latest. The automations on your boards stay in monday.com until you delete them.</li>
+<li><strong>Logs:</strong> Our technical logs hold request metadata (such as the account ID and container numbers) for troubleshooting and security investigations and are deleted after 61 days.</li>
+<li><strong>Summaries and Screenshots:</strong> Data sent for a summary or a screenshot import is not retained by the AI provider for model training and is not stored by us after the request. The tracking events you choose to save are stored with your tracking history.</li>
+<li><strong>Export or Deletion on Request:</strong> You can request a copy of your data, or the deletion of your account and all associated data, at any time at <strong><a href="mailto:support@get-ctms.com">support@get-ctms.com</a></strong>. We process deletion requests within 3 business days.</li>
+</ul>
+<h2>7. Changes to This Privacy Policy</h2>
+<p>We may update our Privacy Policy from time to time. We will post the new Privacy Policy on this page. You are advised to review this page periodically for any changes.</p>
+<h2>8. Contact Us</h2>
+<p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.</p>
+<p><strong>Email:</strong> <a href="mailto:support@get-ctms.com">support@get-ctms.com</a></p>
+        <!--/email_off-->
     </main>
 
     <footer>
