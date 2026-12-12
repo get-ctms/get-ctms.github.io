@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Tracker for Zoho CRM - Getting Started</title>
+    <meta name="description" content="Track ocean containers on Zoho CRM deals and accounts: install the Container Tracker extension, save your API key, connect your org and keep status, ETA, vessel and carrier events up to date for MSC, Maersk, CMA CGM, Hapag-Lloyd, ONE, Yang Ming and Evergreen.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Container Tracker">
+    <meta property="og:title" content="Container Tracker for Zoho CRM - Getting Started">
+    <meta property="og:description" content="Track ocean containers on Zoho CRM deals and accounts: status, ETA, vessel, carrier events, milestones and Slack alerts.">
+    <meta property="og:url" content="https://get-ctms.com/getting-started-zoho.html">
+    <meta property="og:image" content="https://get-ctms.com/img/zoho-overview.webp">
+    <meta property="og:image:alt" content="The Container Tracker tab in Zoho CRM: the container list and the milestones of one container">
+    <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
+    <link rel="canonical" href="https://get-ctms.com/getting-started-zoho.html">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+            margin-top: 1.5em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        main p {
+            margin-bottom: 1em;
+        }
+
+        main li {
+            margin-bottom: 0.5em;
+        }
+
+        main blockquote {
+            margin: 1em 0;
+            padding: 0.5em 1em;
+            border-left: 4px solid #cfe2ff;
+            background: #f8f9fa;
+            color: #555;
+        }
+
+        main figure {
+            margin: 1.5em 0;
+        }
+
+        main figure img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e3e3e3;
+            border-radius: 6px;
+        }
+
+        main figcaption {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.4em;
+        }
+
+        main nav.toc {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 0.5em 1.5em;
+        }
+
+        main table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1em 0;
+            font-size: 0.95rem;
+        }
+
+        main th,
+        main td {
+            border: 1px solid #e3e3e3;
+            padding: 6px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        main th {
+            background: #f8f9fa;
+        }
+
+        .install-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1em 0 1.5em;
+        }
+
+        .install-buttons a {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #007bff;
+        }
+
+        .install-buttons a.primary {
+            background: #007bff;
+            color: #fff;
+        }
+    </style>
+    <!-- Cloudflare Web Analytics (cookie-free) -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0eae3dca722441dba1fba4c4c82d1ffe"}'></script>
+</head>
+
+<body>
+<!--email_off-->
+
+    <header>
+        <a href="index.html" class="logo">Container Tracker</a>
+        <a href="index.html" style="text-decoration:none; color:#007bff;">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <article>
+            <h1 id="getting-started">Container Tracker for Zoho CRM</h1>
+            <p>Container Tracker follows your ocean containers on Zoho CRM deals and accounts. Paste the container numbers on a record, and the extension keeps status, ETA, vessel, ports and events up to date. Containers and their events are Zoho CRM records, so you can use them in list views, reports and workflows. You don't need carrier accounts.</p>
+            <p>Carriers tracked automatically: <strong>MSC, Maersk, CMA CGM, Hapag-Lloyd, ONE, Yang Ming and Evergreen</strong>.</p>
+            <blockquote>The extension is coming to the Zoho Marketplace. <a href="mailto:support@get-ctms.com?subject=Tell%20me%20when%20the%20Zoho%20CRM%20extension%20is%20live">Tell me when it's live</a>.</blockquote>
+
+            <figure>
+                <img src="img/zoho-overview.webp" width="1200" height="725" alt="The Container Tracker tab in Zoho CRM: the container list with carrier, status, port of discharge and last event, and below it the milestones and events of one container" loading="lazy">
+                <figcaption>The Container Tracker tab: your containers, and the milestones and events of the one you opened.</figcaption>
+            </figure>
+
+            <nav class="toc">
+                <ol>
+                    <li><a href="#install">Install the extension</a></li>
+                    <li><a href="#setup">Set it up (admin, once)</a></li>
+                    <li><a href="#track">Track containers</a></li>
+                    <li><a href="#tab">The Container Tracker tab</a></li>
+                    <li><a href="#events">Milestones, events and the summary</a></li>
+                    <li><a href="#records">Container records, reports and workflows</a></li>
+                    <li><a href="#slack-alerts">Slack alerts</a></li>
+                    <li><a href="#updates">Updates</a></li>
+                    <li><a href="#plans">Plans</a></li>
+                    <li><a href="#data">Your data</a></li>
+                    <li><a href="#uninstall">Uninstall</a></li>
+                </ol>
+            </nav>
+
+            <h2 id="install">1. Install the extension</h2>
+            <p>You need Zoho CRM <strong>Professional, Enterprise or Ultimate</strong>, and a user with the <strong>Administrator</strong> profile. In Zoho CRM, open <strong>Setup &#9656; Marketplace &#9656; Zoho</strong>, search for <strong>Container Tracking for Zoho CRM</strong> and install it. The <strong>Container Tracker</strong> tab then appears in your CRM.</p>
+
+            <h2 id="setup">2. Set it up (admin, once)</h2>
+            <p>Open the <strong>Container Tracker</strong> tab &#9656; <strong>Setup</strong>.</p>
+            <ol>
+                <li><strong>API key:</strong> click <strong>Get a key</strong>. The page already knows your org. Enter your work email, open the link we send you (it works for 30 minutes) and copy the key. Paste it on the Setup tab and click <strong>Save and test</strong>.</li>
+                <li><strong>Connect to Zoho CRM:</strong> click <strong>Connect</strong> and accept on Zoho's page. From then on, we write container updates and events into your org every 15 minutes. Come back and reload the page: the card says <strong>Connected</strong>.</li>
+                <li><strong>Who sees the containers:</strong> click <strong>Let all users see containers</strong>. Without it, your org's sharing settings may show each user only the containers they tracked themselves. The button sets the Containers module to Public (Read/Write) under Setup &#9656; Roles and Sharing.</li>
+            </ol>
+            <p>Connect with a user who stays in your org. If that user is removed, updates stop and the Setup tab asks an admin to connect again.</p>
+            <figure>
+                <img src="img/zoho-setup.webp" width="1200" height="724" alt="The Setup tab: API key saved, Zoho CRM connected, all users see the containers, the Free plan with 5 of 10 containers used, and Slack alerts" loading="lazy">
+                <figcaption>The Setup tab once everything is connected.</figcaption>
+            </figure>
+
+            <h2 id="track">3. Track containers</h2>
+            <ol>
+                <li>Open a deal or an account and scroll to <strong>Containers</strong>.</li>
+                <li>Under <strong>Track containers</strong>, paste up to 20 container numbers (4 letters and 7 digits, as printed on the container door) and click <strong>Check numbers</strong>.</li>
+                <li>The carrier is filled in when the number tells it (MSCU &rarr; MSC, HLCU &rarr; Hapag-Lloyd, &hellip;). For leased containers, such as TGHU or TCLU, pick it.</li>
+                <li>Click <strong>Track</strong>. The first events usually show up within a few minutes.</li>
+            </ol>
+            <p>You can also track from the <strong>Container Tracker</strong> tab; those containers aren't linked to a deal or account.</p>
+            <figure>
+                <img src="img/zoho-deal.webp" width="1200" height="725" alt="A Zoho CRM deal with the Containers panel: one Evergreen container with its status, milestones and the buttons Add event, Summary and Stop tracking" loading="lazy">
+                <figcaption>The Containers panel on a deal.</figcaption>
+            </figure>
+            <p><strong>Stop tracking</strong> ends the updates for a container; its events stay readable. Find it again in the <strong>Stopped tracking</strong> view, where <strong>Track again</strong> restarts it.</p>
+
+            <h2 id="tab">4. The Container Tracker tab</h2>
+            <p>The tab lists the containers of the whole org. Pick a view (<strong>All containers</strong>, <strong>Arriving this and next week</strong>, <strong>Waiting after discharge</strong>, <strong>Stopped tracking</strong>), search by container number, carrier, port of discharge or vessel, and click a column title to sort. Click a container to open its milestones and events. <strong>Refresh</strong> reads the latest data at once.</p>
+
+            <h2 id="events">5. Milestones, events and the summary</h2>
+            <ul>
+                <li><strong>Milestones</strong> show the journey so far, latest on top, and what comes next. "Not reported" means the carrier skipped that step.</li>
+                <li><strong>Events</strong> list everything the carrier reported, with date, location, vessel and voyage. Planned ones are marked.</li>
+                <li><strong>Add event</strong> records something the carrier doesn't show, such as a customs release. Events added by hand are marked, and you can change or delete them.</li>
+                <li><strong>Summary</strong> writes a few sentences on where the container is and what happened so far, ready to paste into an email. Each one uses 1 credit of your plan.</li>
+            </ul>
+            <figure>
+                <img src="img/zoho-events.webp" width="1200" height="542" alt="The events of a container, newest first, with date, location and vessel. A Customs Release event is marked as added by hand and has Change and Delete links" loading="lazy">
+                <figcaption>Events from the carrier, and one added by hand.</figcaption>
+            </figure>
+            <figure>
+                <img src="img/zoho-add-event.webp" width="500" height="600" alt="The Add event form: event, date, time, location, facility, vessel, voyage and remarks" loading="lazy">
+                <figcaption>Adding an event by hand.</figcaption>
+            </figure>
+
+            <h2 id="records">6. Container records, reports and workflows</h2>
+            <p>Every container is a record in the <strong>Containers</strong> module, with status, ETA, vessel, ports, the last event and the milestone dates as fields. Its events are records in <strong>Container Events</strong>. Both work in list views, reports, dashboards and workflow rules like any other module.</p>
+            <figure>
+                <img src="img/zoho-record-events.webp" width="1200" height="715" alt="A container record in Zoho CRM with the Container Events related list: event name, date, location and vessel" loading="lazy">
+                <figcaption>The Container Events related list on a container record, with the columns Event Date, Location and Vessel added.</figcaption>
+            </figure>
+            <p>Two things to know:</p>
+            <ul>
+                <li><strong>Track and add events in the Container Tracker panels</strong>, not with the New button of the modules. Records made with New or by an import aren't tracked.</li>
+                <li><strong>Tracking fields are written by Container Tracker.</strong> If you change one by hand, a later update can overwrite it. Your own custom fields aren't touched.</li>
+            </ul>
+            <p><strong>Tips for admins:</strong></p>
+            <ul>
+                <li>On a container record, add the columns <strong>Event Date</strong>, <strong>Location</strong> and <strong>Vessel</strong> to the <strong>Container Events</strong> related list. Zoho shows only the name at first.</li>
+                <li>Hide the technical fields <strong>Trip Key</strong>, <strong>Trip Ref</strong> and <strong>Milestones JSON</strong> on the Containers layout (Setup &#9656; Modules &#9656; Containers &#9656; Layouts). Hide them only; Container Tracker needs the fields themselves.</li>
+                <li>For an arrivals report, create a report on the <strong>Containers</strong> module, filter <strong>ETA</strong> to the next 14 days and group by <strong>POD</strong> (port of discharge). You can then put it on a dashboard.</li>
+            </ul>
+
+            <h2 id="slack-alerts">7. Slack alerts</h2>
+            <ol>
+                <li>On the <strong>Setup</strong> tab, under <strong>Slack alerts</strong>, an admin clicks <strong>Connect Slack</strong>.</li>
+                <li>Slack opens in a new tab: pick the channel and click <strong>Allow</strong>. Back in Zoho CRM, reload the page.</li>
+                <li>Choose what gets posted: <strong>Milestones</strong>, <strong>ETA changes</strong> and <strong>Problems</strong> (containers that stop updating). <strong>Send test</strong> posts a test message.</li>
+            </ol>
+            <p>Container Tracker posts only to that channel; it can't read your Slack messages.</p>
+
+            <h2 id="updates">8. Updates</h2>
+            <p>Zoho doesn't update extensions on its own. When a new version is out, Container Tracker shows a message in your CRM. An admin then installs it under <strong>Setup &#9656; Marketplace &#9656; Zoho</strong>; other users ask their admin to update. Your containers and settings stay.</p>
+
+            <h2 id="plans">9. Plans</h2>
+            <ul>
+                <li><strong>10 containers free</strong> per org, with no time limit. One free Zoho CRM org per email address.</li>
+                <li>Tracking a container again doesn't count twice, unless it has started a new trip.</li>
+                <li>Each Zoho CRM org is its own Container Tracker account with its own containers and plan, also when you use Container Tracker somewhere else.</li>
+                <li>More containers: on the <strong>Setup</strong> tab, under <strong>Plan</strong>, click <strong>See plans</strong>. The plans are the same as on every other platform, see <a href="index.html#pricing">Pricing</a>.</li>
+            </ul>
+
+            <h2 id="data">10. Your data</h2>
+            <ul>
+                <li><strong>What we receive:</strong> your work email (for the key), your org's ID and data center, the container numbers and carriers you track, events you add by hand, and the record ID of the deal or account a container is linked to. Deal and account names, contacts, emails and amounts are not sent to us.</li>
+                <li><strong>What we write into your CRM:</strong> only records in Containers and Container Events.</li>
+                <li><strong>Where it is stored:</strong> on Microsoft Azure in Ireland (EU), wherever your Zoho data center is.</li>
+                <li><strong>Summary:</strong> when you ask for one, the container's event history is sent to Google Vertex AI to write it.</li>
+                <li><strong>The connection:</strong> an admin can end it at any time with <strong>Disconnect</strong> on the Setup tab. Records then change only when someone opens Container Tracker.</li>
+            </ul>
+            <p>The details are in the <a href="privacy.html">privacy policy</a> (section 1.J).</p>
+
+            <h2 id="uninstall">11. Uninstall</h2>
+            <p>In Zoho CRM, open <strong>Setup &#9656; Marketplace &#9656; Installed</strong> and uninstall the extension. Zoho then deletes the Containers and Container Events records in your CRM, so export them first if you need them. Tracking stops and the connection to your org is removed.</p>
+            <p>We keep your tracking history, so you can continue later: install the extension again, save a key and click <strong>Connect</strong>, and your containers come back. To have the data on our side deleted too, write to <a href="mailto:support@get-ctms.com">support@get-ctms.com</a>. Uninstalling doesn't cancel a paid plan: first click <strong>Manage subscription</strong> on the Setup tab.</p>
+
+            <h2 id="need-help">Need help?</h2>
+            <p>Email us at <a href="mailto:support@get-ctms.com">support@get-ctms.com</a>. Please include the container number and carrier if your question is about a specific container.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025&ndash;2026 Container Tracker. All rights reserved.</p>
+        <p>
+            <a href="mailto:support@get-ctms.com">Support</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+        </p>
+    </footer>
+
+    <script src="js/src-tag.js"></script>
+<!--/email_off-->
+</body>
+
+</html>
