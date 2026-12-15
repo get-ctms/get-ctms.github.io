@@ -1195,7 +1195,9 @@
                 track.style.height = slides[i].offsetHeight + 'px';
                 // Keep the slide in the URL (no new history entry), so Back from a guide or install page returns to it
                 var hash = '#' + slides[i].id;
-                if ((i !== 0 || location.hash) && location.hash !== hash && history.replaceState) {
+                // Leave other anchors alone (e.g. /#own-api-key), only slide hashes are swapped
+                var other = location.hash && !slides.some(function (s) { return '#' + s.id === location.hash; });
+                if (!other && (i !== 0 || location.hash) && location.hash !== hash && history.replaceState) {
                     history.replaceState(null, '', location.pathname + location.search + hash);
                 }
             }
@@ -1226,7 +1228,12 @@
             });
 
             window.addEventListener('resize', function () { go(current, true); });
-            window.addEventListener('load', function () { setActive(current); });
+            window.addEventListener('load', function () {
+                setActive(current);
+                // The track height changes after the browser jumped to an anchor below it, so jump again
+                var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+                if (target && slides.indexOf(target) < 0) { target.scrollIntoView(); }
+            });
             // Deep links like /#p-monday open that slide (also after Back, where the browser keeps its own scroll position)
             var start = slides.findIndex(function (s) { return '#' + s.id === location.hash; });
             if (start <= 0) { setActive(0); }
