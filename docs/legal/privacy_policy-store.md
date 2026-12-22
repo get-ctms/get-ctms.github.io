@@ -1,6 +1,6 @@
 # Privacy Policy for Container Tracker (Shopify App)
 
-**Last Updated:** November 24, 2026
+**Last Updated:** December 22, 2026
 
 Container Tracker has created this Privacy Policy to explain how we collect, use, and share information when you install and use the Container Tracker app on your Shopify store. By using this App, you agree to the collection and use of information in accordance with this policy.
 
@@ -46,6 +46,7 @@ We do not sell, rent, or trade your data. We only share, transfer, or disclose y
 *   **Resend:** We send service messages through Resend, an email delivery provider, which receives your contact email and the message.
 *   **Shipping Carriers:** Container numbers are shared with public shipping line websites and APIs to retrieve current status updates.
 *   **Shopify:** We read your store's plan status from Shopify to apply your plan.
+*   **Shopify Sidekick:** If you ask Sidekick, Shopify's assistant in the admin, about your containers, the App sends Shopify the tracking data needed for the answer: container numbers, carriers, events, arrival dates, ports and the IDs of linked orders. Sidekick can only read this data. Shopify processes it under its own terms.
 *   **Legal Requirements:** We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or a government agency).
 
 ## 4. Data Security
