@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Track Multiple Containers in Google Sheets or Excel - Container Tracker</title>
+    <meta name="description" content="Three ways to track a list of shipping containers in a spreadsheet: by hand, with a free template, or with an add-on that reads status, ETA and milestones from the shipping lines.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Container Tracker">
+    <meta property="og:title" content="How to track multiple containers in Google Sheets or Excel">
+    <meta property="og:description" content="Three ways to track a list of shipping containers in a spreadsheet: by hand, with a free template, or with an add-on that reads status, ETA and milestones from the shipping lines.">
+    <meta property="og:url" content="https://get-ctms.com/track-containers-google-sheets.html">
+    <meta property="og:image" content="https://get-ctms.com/img/template-dashboard.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
+    <link rel="canonical" href="https://get-ctms.com/track-containers-google-sheets.html">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Can Google Sheets track containers by itself?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Google Sheets has no built-in container tracking. You type the dates, or an add-on such as Container Tracker reads them from the shipping lines."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which shipping lines are read automatically?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI. For any other line, you can add events by hand or import them from a screenshot of the tracking page."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I track containers from different shipping lines in one sheet?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every container is one row, whichever line carries it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do I need a login for each carrier?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. You only need the container number and the shipping line."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does it cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The template is free. The add-on is free for your first 10 containers read from the carrier; Pro is $15 a month for 20 new containers every month. Tracking by hand is always free."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+        }
+
+        main h1 {
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        main h2 {
+            margin-top: 2em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main li {
+            margin-bottom: 0.5em;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: #555;
+            margin: 0 0 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .shot {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .tab {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .tab h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .tab p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .addon-box {
+            background: #eef5ff;
+            border: 1px solid #c9dcff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .addon-box h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        table.milestones {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.milestones td {
+            border-bottom: 1px solid #eee;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        table.milestones td:first-child {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #2c3e50;
+        }
+
+        table.info {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.info th,
+        table.info td {
+            border-bottom: 1px solid #eee;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table.info th {
+            color: #2c3e50;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .table-wrap table.info {
+            min-width: 600px;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 12px 16px;
+            overflow-x: auto;
+        }
+    </style>
+    <!-- Cloudflare Web Analytics (cookie-free) -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0eae3dca722441dba1fba4c4c82d1ffe"}'></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Container Tracker</a>
+        <a href="index.html" style="text-decoration:none; color:#007bff;">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <article>
+            <h1>How to track multiple containers in Google Sheets or Excel</h1>
+            <p class="lead">One row per container, with its status, ETA and milestones next to your own order data.
+                Here are three ways to do it, and when each one is enough.</p>
+
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>Way</th><th>Works in</th><th>Who updates the dates</th><th>Good for</th></tr>
+                <tr><td><a href="#by-hand">Your own sheet, by hand</a></td><td>Google Sheets, Excel</td><td>You, from each carrier's website</td><td>A few containers at a time</td></tr>
+                <tr><td><a href="#template">Free template</a></td><td>Google Sheets</td><td>You; the dashboard recalculates</td><td>Seeing what arrives next and what is late</td></tr>
+                <tr><td><a href="#add-on">Add-on</a></td><td>Google Sheets</td><td>The add-on, from the shipping lines</td><td>More containers, or several shipping lines</td></tr>
+            </table>
+            </div>
+
+            <h2 id="by-hand">1. Your own sheet, by hand</h2>
+            <p>Use one row per container and these columns. They answer most questions without opening a carrier
+                website again:</p>
+            <ul>
+                <li><strong>Shipping line</strong> and <strong>container number</strong>. Check the number first with the
+                    <a href="container-number-check.html">container number checker</a>: one wrong digit and the
+                    carrier finds nothing.</li>
+                <li><strong>Your reference</strong>: order, customer or bill of lading number.</li>
+                <li><strong>Port of loading</strong> and <strong>port of discharge</strong>.</li>
+                <li><strong>ETA</strong>, and the <strong>previous ETA</strong>, so you see when it moved.</li>
+                <li><strong>Last event</strong> with its <strong>place and date</strong>.</li>
+                <li><strong>Discharged</strong>, <strong>gate out</strong> and <strong>empty returned</strong>: the dates
+                    that decide <a href="demurrage-detention-tracker.html">demurrage and detention</a>.</li>
+            </ul>
+            <p>This formula in Google Sheets or Excel shows the days left until the ETA in cell E2, and stays empty
+                when there is no ETA:</p>
+            <pre class="formula">=IF(E2="","",E2-TODAY())</pre>
+            <p>Format the cell as a number. The limit of this way is the updating: every container means another visit
+                to a carrier website, and the sheet is only as fresh as your last round.</p>
+
+            <h2 id="template">2. A free template with a dashboard</h2>
+            <p>Our <a href="container-tracking-template.html">container tracking template</a> for Google Sheets has the
+                columns ready: 10 milestones per container, ETA and status. Its Dashboard shows arrivals per week, what
+                arrives next and which containers need attention. You still type the dates.</p>
+            <img src="img/template-dashboard.webp" class="shot" width="2087" height="727" loading="lazy"
+                alt="Dashboard of the container tracking template: open shipments, containers on the water, arrivals in the next 14 days and a chart of arrivals per week">
+            <p><a href="copy-template.html?from=sheets-page" class="cta-secondary">Make a copy (free)</a></p>
+
+            <h2 id="add-on">3. An add-on that reads the dates from the shipping lines</h2>
+            <p>Container Tracker is a Google Sheets add-on. It checks MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI for you, about every 6 hours while a
+                container is moving.</p>
+            <ol>
+                <li><a href="install.html?from=sheets-page">Install Container Tracker</a> and open it from its icon in the
+                    right-hand side panel (it is not in the Extensions menu).</li>
+                <li>Click <strong>Submit container for tracking</strong> and enter a container number. The shipping line
+                    is detected when the number shows it. Repeat for each container.</li>
+                <li>The first update usually arrives in about a minute.</li>
+                <li>Click <strong>Update Milestones sheet</strong>. Every container gets a row with its status, ETA and
+                    milestones. Click it again whenever you want fresh dates; ETA changes are highlighted.</li>
+            </ol>
+            <img src="img/template-milestones.webp" class="shot" width="2087" height="262" loading="lazy"
+                alt="Milestones sheet with one row per container: carrier, container number, type, ETA, current status, location and status date">
+            <p>The sheet changes only when you click, and rows you typed yourself are kept. Container numbers in your
+                inbox? The same install also <a href="getting-started.html#use-it-in-gmail">works in Gmail</a>: it lists
+                the numbers in an email, and you track them from there.</p>
+
+            <div class="addon-box">
+                <h2>Try it with your own containers</h2>
+                <p>Your first 10 containers are free, with no credit card. After that, <a href="index.html#pricing">Pro is
+                    $15 a month</a> for 20 new containers every month.</p>
+                <p><a href="install.html?from=sheets-page-box" class="cta-button">Install free for Google Sheets &amp; Gmail</a></p>
+            </div>
+
+            <h2 id="excel">What if you work in Excel?</h2>
+            <p>There is no Container Tracker add-in for Excel. You have two options:</p>
+            <ul>
+                <li><strong>Track in Google Sheets, work in Excel.</strong> Update the Milestones sheet, then download it as
+                    .xlsx (File &rarr; Download). The file is a snapshot: download it again for newer dates.</li>
+                <li><strong>Ask in Claude or ChatGPT.</strong> Paste your list of container numbers with their shipping line
+                    and ask to track them, then ask what arrives this week. See the <a
+                        href="getting-started-claude.html">Claude guide</a> or the <a
+                        href="getting-started-chatgpt.html">ChatGPT guide</a>.</li>
+            </ul>
+
+            <h2>Questions</h2>
+            <h3>Can Google Sheets track containers by itself?</h3>
+            <p>No. Google Sheets has no built-in container tracking. You type the dates, or an add-on such as Container Tracker reads them from the shipping lines.</p>
+            <h3>Which shipping lines are read automatically?</h3>
+            <p>MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI. For any other line, you can add events by hand or import them from a screenshot of the tracking page.</p>
+            <h3>Can I track containers from different shipping lines in one sheet?</h3>
+            <p>Yes. Every container is one row, whichever line carries it.</p>
+            <h3>Do I need a login for each carrier?</h3>
+            <p>No. You only need the container number and the shipping line.</p>
+            <h3>What does it cost?</h3>
+            <p>The template is free. The add-on is free for your first 10 containers read from the carrier; Pro is $15 a month for 20 new containers every month. Tracking by hand is always free.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025&ndash;2026 Container Tracker. All rights reserved.</p>
+        <p>
+            <a href="container-tracking-template.html">Free spreadsheet template</a>
+            <a href="container-number-check.html">Container number checker</a>
+        </p>
+        <p>
+            <a href="privacy.html">Privacy Policy (Google Workspace)</a>
+            <a href="terms.html">Terms of Service (Google Workspace)</a>
+        </p>
+    </footer>
+
+    <script src="js/src-tag.js"></script>
+</body>
+
+</html>

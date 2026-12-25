@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demurrage and Detention Tracker: Last Free Day per Container - Container Tracker</title>
+    <meta name="description" content="What demurrage and detention are, how to work out the last free day of a container, and how to get a warning before the charges start. With a worked example.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Container Tracker">
+    <meta property="og:title" content="Demurrage and detention tracker: know the last free day of every container">
+    <meta property="og:description" content="What demurrage and detention are, how to work out the last free day of a container, and how to get a warning before the charges start. With a worked example.">
+    <meta property="og:url" content="https://get-ctms.com/demurrage-detention-tracker.html">
+    <meta property="og:image" content="https://get-ctms.com/img/salesforce-free-time.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
+    <link rel="canonical" href="https://get-ctms.com/demurrage-detention-tracker.html">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the last free day?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The last day you can leave a container in the terminal, or keep it, without paying. Charges start the day after."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Container Tracker know my free days?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, you enter them. Free days depend on your contract, the carrier, the port and the box type, so it never assumes a number."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do weekends count as free days?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It depends on your terms. With calendar days they count; with working days they don't. You choose which one applies for each carrier."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I track demurrage and detention separately?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Enter separate free days for each, or one number for both."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does it work for exports?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. For exports the days are counted from empty pick-up, gate in and loading."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+        }
+
+        main h1 {
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        main h2 {
+            margin-top: 2em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main li {
+            margin-bottom: 0.5em;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: #555;
+            margin: 0 0 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .shot {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .tab {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .tab h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .tab p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .addon-box {
+            background: #eef5ff;
+            border: 1px solid #c9dcff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .addon-box h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        table.milestones {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.milestones td {
+            border-bottom: 1px solid #eee;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        table.milestones td:first-child {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #2c3e50;
+        }
+
+        table.info {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.info th,
+        table.info td {
+            border-bottom: 1px solid #eee;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table.info th {
+            color: #2c3e50;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .table-wrap table.info {
+            min-width: 600px;
+        }
+    </style>
+    <!-- Cloudflare Web Analytics (cookie-free) -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0eae3dca722441dba1fba4c4c82d1ffe"}'></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Container Tracker</a>
+        <a href="index.html" style="text-decoration:none; color:#007bff;">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <article>
+            <h1>Demurrage and detention tracker</h1>
+            <p class="lead">Know the last free day of every container before the charges start. Below: what the two
+                charges are, how to count the days, and how to have it done for you.</p>
+            <p><a href="install.html?from=dd-page" class="cta-button">Install free for Google Sheets</a></p>
+            <p class="cta-note">Also in <a href="getting-started-salesforce.html#free-time">Salesforce</a>, <a
+                    href="getting-started-claude.html#free-time">Claude</a> and <a
+                    href="getting-started-chatgpt.html#free-time">ChatGPT</a>. Your first 10 containers are free.</p>
+
+            <h2>Demurrage or detention?</h2>
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>Charge</th><th>When you pay it</th><th>Import: counted from &hellip; to</th><th>Export: counted from &hellip; to</th></tr>
+                <tr><td><strong>Demurrage</strong></td><td>The full container stays in the port or terminal after the free days.</td><td>Discharge &rarr; gate out</td><td>Gate in &rarr; loaded on the vessel</td></tr>
+                <tr><td><strong>Detention</strong> (US: per diem)</td><td>You keep the carrier's container outside the terminal after the free days.</td><td>Gate out &rarr; empty returned</td><td>Empty picked up &rarr; gate in</td></tr>
+                <tr><td><strong>Combined</strong></td><td>One set of free days covers both.</td><td>Discharge &rarr; empty returned</td><td>Empty picked up &rarr; loaded on the vessel</td></tr>
+            </table>
+            </div>
+            <p>The words are not used the same way everywhere, and in some places the terminal or port sends its own
+                bill as well. Your contract or the carrier's tariff says which rules apply to you.</p>
+
+            <h2>How to work out the last free day</h2>
+            <ol>
+                <li><strong>Find your free days</strong> in your contract, your quotation or the carrier's tariff. They can
+                    differ by port, box type, and import or export.</li>
+                <li><strong>Check how days are counted.</strong> Calendar days include weekends and holidays. Working days
+                    don't.</li>
+                <li><strong>Check when counting starts.</strong> Some tariffs start on the day of discharge, others the
+                    day after, or when the container is available.</li>
+                <li><strong>Count forward.</strong> The last day inside your free days is the last free day. Charges start
+                    the next day.</li>
+            </ol>
+
+            <h3>Example</h3>
+            <p>An import container with 10 combined free days, counted from the day of discharge. It is discharged on
+                Monday 2 November 2026 and returned empty on Tuesday 17 November. The rates are made up: &euro;75 a
+                day for the first 5 days, then &euro;150.</p>
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>Free days counted as</th><th>Last free day</th><th>Charged days</th><th>Cost</th></tr>
+                <tr><td>10 calendar days</td><td>Wed 11 November</td><td>6 (12&ndash;17 November)</td><td>5 &times; &euro;75 + 1 &times; &euro;150 = <strong>&euro;525</strong></td></tr>
+                <tr><td>10 working days (Mon&ndash;Fri, no holidays)</td><td>Fri 13 November</td><td>4 (14&ndash;17 November)</td><td>4 &times; &euro;75 = <strong>&euro;300</strong></td></tr>
+            </table>
+            </div>
+            <p>Same container, same dates: the way days are counted changes the bill by &euro;225. In this example the
+                charged days are calendar days in both rows, which is also something to check in your terms.</p>
+
+            <h2>How Container Tracker does it for you</h2>
+            <ol>
+                <li><strong>Enter your free days once per carrier</strong>: how many, calendar or working days, combined
+                    or separate, import or export. You can add other numbers for a port, a country or a box type.</li>
+                <li><strong>The dates come from the shipping line.</strong> Discharge, gate out and empty return are read
+                    from MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI. For other lines you add the events yourself.</li>
+                <li><strong>See every box in one list</strong>, the most urgent first: last free day, days left, and
+                    whether it is OK, due soon or already in charges.</li>
+                <li><strong>Get a morning email</strong> (and a Slack message, if connected) before a last free day, in
+                    Google Sheets and Salesforce.</li>
+            </ol>
+            <img src="img/salesforce-free-time.webp" class="shot" width="1200" height="721" loading="lazy"
+                alt="Free time list in Salesforce: a container with status OK, its last free day, days left and how the date was counted">
+            <p class="cta-note">The free time list in Salesforce. In Google Sheets, the same information is a "Free time"
+                sheet.</p>
+
+            <div class="addon-box">
+                <h2>What is free and what is paid</h2>
+                <ul>
+                    <li><strong>Free:</strong> last free day and days left for your first 10 containers, and one
+                        warning 2 working days before each last free day.</li>
+                    <li><strong>Pro ($15 a month):</strong> 20 new containers every month and more warnings: 3 and 1
+                        working days before, on the last free day, and when charges start. In Google Sheets you can
+                        also enter your contract rates and see the cost per container.</li>
+                </ul>
+                <p><a href="install.html?from=dd-page-box" class="cta-secondary">Install free for Google Sheets</a></p>
+                <p class="cta-note"><a href="getting-started.html#free-time">How to set it up in Google Sheets</a></p>
+            </div>
+            <p>The dates and costs are estimates from the terms you enter and the carrier's events. What you owe is
+                decided by your carrier, terminal or port, so always check their terms and invoices.</p>
+
+            <h2>Questions</h2>
+            <h3>What is the last free day?</h3>
+            <p>The last day you can leave a container in the terminal, or keep it, without paying. Charges start the day after.</p>
+            <h3>Does Container Tracker know my free days?</h3>
+            <p>No, you enter them. Free days depend on your contract, the carrier, the port and the box type, so it never assumes a number.</p>
+            <h3>Do weekends count as free days?</h3>
+            <p>It depends on your terms. With calendar days they count; with working days they don't. You choose which one applies for each carrier.</p>
+            <h3>Can I track demurrage and detention separately?</h3>
+            <p>Yes. Enter separate free days for each, or one number for both.</p>
+            <h3>Does it work for exports?</h3>
+            <p>Yes. For exports the days are counted from empty pick-up, gate in and loading.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025&ndash;2026 Container Tracker. All rights reserved.</p>
+        <p>
+            <a href="container-tracking-template.html">Free spreadsheet template</a>
+            <a href="container-number-check.html">Container number checker</a>
+        </p>
+        <p>
+            <a href="privacy.html">Privacy Policy (Google Workspace)</a>
+            <a href="terms.html">Terms of Service (Google Workspace)</a>
+        </p>
+    </footer>
+
+    <script src="js/src-tag.js"></script>
+</body>
+
+</html>

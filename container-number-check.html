@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Number Checker: Check Digit and Shipping Line - Container Tracker</title>
+    <meta name="description" content="Free container number checker. Paste one number or a whole list to check the ISO 6346 check digit, find typing mistakes and see which shipping line or leasing company the prefix belongs to.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Container Tracker">
+    <meta property="og:title" content="Container number checker: check digit and shipping line">
+    <meta property="og:description" content="Free container number checker. Paste one number or a whole list to check the ISO 6346 check digit, find typing mistakes and see which shipping line or leasing company the prefix belongs to.">
+    <meta property="og:url" content="https://get-ctms.com/container-number-check.html">
+    <meta property="og:image" content="https://get-ctms.com/img/og-container-tracker.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
+    <link rel="canonical" href="https://get-ctms.com/container-number-check.html">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Why does the checker say the check digit is wrong?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "One of the characters is probably mistyped, or two are swapped. Compare the number with your booking confirmation or bill of lading."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "The number is correct, but the carrier finds nothing. Why?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The container may be leased and carried by another line than you think, or the carrier has no events for it yet. Check the shipping line on your booking confirmation."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I check many numbers at once?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Paste a column from a spreadsheet or the text of an email; the checker finds the container numbers in it."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are my container numbers stored?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The check runs in your browser and nothing is sent."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+        }
+
+        main h1 {
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        main h2 {
+            margin-top: 2em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main li {
+            margin-bottom: 0.5em;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: #555;
+            margin: 0 0 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .shot {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .tab {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .tab h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .tab p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .addon-box {
+            background: #eef5ff;
+            border: 1px solid #c9dcff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .addon-box h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        table.milestones {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.milestones td {
+            border-bottom: 1px solid #eee;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        table.milestones td:first-child {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #2c3e50;
+        }
+
+        table.info {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.info th,
+        table.info td {
+            border-bottom: 1px solid #eee;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table.info th {
+            color: #2c3e50;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .checker-label {
+            display: block;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        #numbers {
+            width: 100%;
+            box-sizing: border-box;
+            font: 1rem/1.5 ui-monospace, Consolas, Menlo, monospace;
+            padding: 12px;
+            border: 1px solid #999;
+            border-radius: 6px;
+        }
+
+        .checker-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .checker-actions button {
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checker-actions button.cta-button {
+            border: 1px solid #007bff;
+        }
+
+        .checker-actions button.cta-secondary {
+            background: #fff;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #results td:first-child {
+            font-family: ui-monospace, Consolas, Menlo, monospace;
+            white-space: nowrap;
+        }
+
+        .ok {
+            color: #1b7a3d;
+        }
+
+        .bad {
+            color: #b3261e;
+        }
+    </style>
+    <!-- Cloudflare Web Analytics (cookie-free) -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0eae3dca722441dba1fba4c4c82d1ffe"}'></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Container Tracker</a>
+        <a href="index.html" style="text-decoration:none; color:#007bff;">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <article>
+            <h1>Container number checker</h1>
+            <p class="lead">Paste one container number or a whole list. You see which ones have a typing mistake and
+                whose container it is. Free, no sign-up.</p>
+
+            <label for="numbers" class="checker-label">Container numbers</label>
+            <textarea id="numbers" rows="6" spellcheck="false" autocomplete="off"
+                placeholder="Paste from a spreadsheet or an email, e.g. MSCU1234566"></textarea>
+            <p class="checker-actions">
+                <button type="button" id="check" class="cta-button">Check</button>
+                <button type="button" id="example" class="cta-secondary">Try an example</button>
+                <button type="button" id="copy" class="cta-secondary" hidden>Copy results</button>
+            </p>
+            <noscript><p>The checker needs JavaScript. You can still <a href="#by-hand">work out the check digit by
+                hand</a>.</p></noscript>
+            <p id="summary" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+            <table class="info" id="results" hidden>
+                <thead><tr><th>Container</th><th>Number</th><th>Prefix belongs to</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            </div>
+            <p class="cta-note">The check runs in your browser. Your numbers are not sent anywhere.</p>
+
+            <div class="addon-box">
+                <h2>Need to know where they are?</h2>
+                <p>This page checks the number, not the location. Container Tracker reads status, ETA and milestones
+                    from MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI, and puts them in your Google Sheet. Your first 10 containers are free.</p>
+                <p><a href="install.html?from=checker" class="cta-button">Install free for Google Sheets &amp; Gmail</a></p>
+                <p class="cta-note">Or see <a href="track-containers-google-sheets.html">how to track a list of containers
+                    in a spreadsheet</a>.</p>
+            </div>
+
+            <h2>What a container number means</h2>
+            <p>A container number has 11 characters, set by the ISO 6346 standard. For example, <strong>CSQU
+                305438 3</strong>:</p>
+            <ul>
+                <li><strong>CSQ</strong>: the owner code. Three letters, registered to one company.</li>
+                <li><strong>U</strong>: the type. U is a freight container; J and Z are for attached equipment and trailers.</li>
+                <li><strong>305438</strong>: the serial number, six digits.</li>
+                <li><strong>3</strong>: the check digit, calculated from the other ten characters. On the container it is
+                    usually in a box.</li>
+            </ul>
+            <p>A correct check digit means the number was most likely copied correctly. It does not prove that the
+                container exists or that it is on your shipment.</p>
+
+            <h2 id="by-hand">How to calculate the check digit</h2>
+            <ol>
+                <li>Turn each letter into a number: A is 10, B is 12, and so on up to Z, which is 38. Multiples of 11 (11,
+                    22, 33) are skipped.</li>
+                <li>Multiply the ten values by 1, 2, 4, 8, 16, 32, 64, 128, 256 and 512, from left to right.</li>
+                <li>Add the results and divide by 11. The remainder is the check digit. If the remainder is 10, the check
+                    digit is 0.</li>
+            </ol>
+            <p>For CSQU 305438 the sum is 6185. Divided by 11 that is 562 with a remainder of <strong>3</strong>, so the
+                full number is CSQU3054383.</p>
+
+            <h2>Container prefixes by shipping line</h2>
+            <p>The most common prefixes, not a full list.</p>
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>Shipping line</th><th>Prefixes</th></tr>
+                <tr><td>MSC</td><td>MSCU, MEDU, MSBU, MSDU, MSGU, MSMU, MSNU</td></tr>
+                <tr><td>Maersk</td><td>MAEU, MSKU, MRKU, MRSU, MNBU, SUDU, HASU, SEAU</td></tr>
+                <tr><td>Hapag-Lloyd</td><td>HLCU, HLXU, HLBU, HAMU, UACU, FANU</td></tr>
+                <tr><td>CMA CGM</td><td>CMAU, CGMU, ECMU, APZU, APLU</td></tr>
+                <tr><td>ONE</td><td>ONEU, NYKU, MOAU, MOLU, KKFU, KKTU</td></tr>
+                <tr><td>Yang Ming</td><td>YMLU, YMMU</td></tr>
+                <tr><td>Evergreen</td><td>EGHU, EGSU, EISU, EITU, EMCU</td></tr>
+                <tr><td>PIL</td><td>PCIU</td></tr>
+                <tr><td>SCI</td><td>SCIU</td></tr>
+                <tr><td>COSCO</td><td>CSNU, CCLU, CSLU</td></tr>
+                <tr><td>OOCL</td><td>OOLU, OOCU</td></tr>
+                <tr><td>HMM</td><td>HDMU, HMMU</td></tr>
+                <tr><td>ZIM</td><td>ZIMU, ZCSU</td></tr>
+                <tr><td>Wan Hai</td><td>WHLU, WHSU</td></tr>
+                <tr><td>KMTC</td><td>KMTU</td></tr>
+                <tr><td>SITC</td><td>SITU</td></tr>
+            </table>
+            </div>
+
+            <h3>Leasing companies</h3>
+            <p>Shipping lines also rent containers. With one of these prefixes, the number does not tell you which line
+                carries the container: look at your booking confirmation or bill of lading.</p>
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>Leasing company</th><th>Prefixes</th></tr>
+                <tr><td>Textainer</td><td>TGHU, TEMU, TGBU, TXGU, GATU</td></tr>
+                <tr><td>Triton</td><td>TRHU, TCNU, TRIU, TTNU, TCKU, TIIU, TCLU, TLLU</td></tr>
+                <tr><td>Seaco</td><td>SEGU, CXDU, GESU, CRSU, CRXU</td></tr>
+                <tr><td>CAI</td><td>CAIU, CAAU</td></tr>
+                <tr><td>Florens</td><td>CBHU, FSCU, FCIU, DFSU</td></tr>
+                <tr><td>Beacon</td><td>BMOU, BEAU</td></tr>
+                <tr><td>SeaCube</td><td>INKU, DRYU, GAOU</td></tr>
+                <tr><td>Touax</td><td>GLDU, TGCU</td></tr>
+                <tr><td>Blue Sky</td><td>BSIU</td></tr>
+            </table>
+            </div>
+            <p class="cta-note">Any other prefix can be looked up in the official register of the <a
+                    href="https://www.bic-code.org/bic-codes/" rel="noopener">Bureau International des Containers
+                    (BIC)</a>.</p>
+
+            <h2>Questions</h2>
+            <h3>Why does the checker say the check digit is wrong?</h3>
+            <p>One of the characters is probably mistyped, or two are swapped. Compare the number with your booking confirmation or bill of lading.</p>
+            <h3>The number is correct, but the carrier finds nothing. Why?</h3>
+            <p>The container may be leased and carried by another line than you think, or the carrier has no events for it yet. Check the shipping line on your booking confirmation.</p>
+            <h3>Can I check many numbers at once?</h3>
+            <p>Yes. Paste a column from a spreadsheet or the text of an email; the checker finds the container numbers in it.</p>
+            <h3>Are my container numbers stored?</h3>
+            <p>No. The check runs in your browser and nothing is sent.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025&ndash;2026 Container Tracker. All rights reserved.</p>
+        <p>
+            <a href="container-tracking-template.html">Free spreadsheet template</a>
+            <a href="container-number-check.html">Container number checker</a>
+        </p>
+        <p>
+            <a href="privacy.html">Privacy Policy (Google Workspace)</a>
+            <a href="terms.html">Terms of Service (Google Workspace)</a>
+        </p>
+    </footer>
+
+    <script>
+    (function () {
+        // Prefix -> [kind, company, brand]. kind: line = tracked automatically, other = another shipping line, lease = leasing company
+        var OWNERS = {
+            MSCU: ["line", "MSC", ""], MEDU: ["line", "MSC", ""], MSBU: ["line", "MSC", ""],
+            MSDU: ["line", "MSC", ""], MSGU: ["line", "MSC", ""], MSMU: ["line", "MSC", ""],
+            MSNU: ["line", "MSC", ""], MAEU: ["line", "Maersk", ""], MSKU: ["line", "Maersk", ""],
+            MRKU: ["line", "Maersk", ""], MRSU: ["line", "Maersk", ""], MNBU: ["line", "Maersk", ""],
+            HLCU: ["line", "Hapag-Lloyd", ""], HLXU: ["line", "Hapag-Lloyd", ""], HLBU: ["line", "Hapag-Lloyd", ""],
+            HAMU: ["line", "Hapag-Lloyd", ""], UACU: ["line", "Hapag-Lloyd", ""], CMAU: ["line", "CMA CGM", ""],
+            CGMU: ["line", "CMA CGM", ""], ECMU: ["line", "CMA CGM", ""], APZU: ["line", "CMA CGM", ""],
+            ONEU: ["line", "ONE", ""], YMLU: ["line", "Yang Ming", ""], YMMU: ["line", "Yang Ming", ""],
+            EGHU: ["line", "Evergreen", ""], EGSU: ["line", "Evergreen", ""], EISU: ["line", "Evergreen", ""],
+            EITU: ["line", "Evergreen", ""], EMCU: ["line", "Evergreen", ""], PCIU: ["line", "PIL", ""],
+            SCIU: ["line", "SCI", ""], SUDU: ["line", "Maersk", "Hamburg Süd"], HASU: ["line", "Maersk", "Hamburg Süd"],
+            SEAU: ["line", "Maersk", "Sealand"], FANU: ["line", "Hapag-Lloyd", ""], APLU: ["line", "CMA CGM", "APL"],
+            NYKU: ["line", "ONE", "NYK"], MOAU: ["line", "ONE", "MOL"], MOLU: ["line", "ONE", "MOL"],
+            KKFU: ["line", "ONE", "K Line"], KKTU: ["line", "ONE", "K Line"], CSNU: ["other", "COSCO", ""],
+            CCLU: ["other", "COSCO", ""], CSLU: ["other", "COSCO", ""], OOLU: ["other", "OOCL", ""],
+            OOCU: ["other", "OOCL", ""], HDMU: ["other", "HMM", ""], HMMU: ["other", "HMM", ""],
+            ZIMU: ["other", "ZIM", ""], ZCSU: ["other", "ZIM", ""], WHLU: ["other", "Wan Hai", ""],
+            WHSU: ["other", "Wan Hai", ""], KMTU: ["other", "KMTC", ""], SITU: ["other", "SITC", ""],
+            TGHU: ["lease", "Textainer", ""], TEMU: ["lease", "Textainer", ""], TGBU: ["lease", "Textainer", ""],
+            TXGU: ["lease", "Textainer", ""], GATU: ["lease", "Textainer", ""], TRHU: ["lease", "Triton", ""],
+            TCNU: ["lease", "Triton", ""], TRIU: ["lease", "Triton", ""], TTNU: ["lease", "Triton", ""],
+            TCKU: ["lease", "Triton", ""], TIIU: ["lease", "Triton", ""], TCLU: ["lease", "Triton", ""],
+            TLLU: ["lease", "Triton", ""], SEGU: ["lease", "Seaco", ""], CXDU: ["lease", "Seaco", ""],
+            GESU: ["lease", "Seaco", ""], CRSU: ["lease", "Seaco", ""], CRXU: ["lease", "Seaco", ""],
+            CAIU: ["lease", "CAI", ""], CAAU: ["lease", "CAI", ""], CBHU: ["lease", "Florens", ""],
+            FSCU: ["lease", "Florens", ""], FCIU: ["lease", "Florens", ""], DFSU: ["lease", "Florens", ""],
+            BMOU: ["lease", "Beacon", ""], BEAU: ["lease", "Beacon", ""], INKU: ["lease", "SeaCube", ""],
+            DRYU: ["lease", "SeaCube", ""], GAOU: ["lease", "SeaCube", ""], GLDU: ["lease", "Touax", ""],
+            TGCU: ["lease", "Touax", ""], BSIU: ["lease", "Blue Sky", ""]
+        };
+
+        // ISO 6346: A=10 ... Z=38 without multiples of 11, weights 2^0 ... 2^9, sum mod 11, 10 -> 0
+        function checkDigit(first10) {
+            var sum = 0;
+            for (var i = 0; i < 10; i++) {
+                var v;
+                if (i < 4) {
+                    v = 10 + first10.charCodeAt(i) - 65;
+                    v += Math.floor((v - 1) / 10);
+                } else {
+                    v = Number(first10.charAt(i));
+                }
+                sum += v * Math.pow(2, i);
+            }
+            return (sum % 11) % 10;
+        }
+
+        function find(text) {
+            // 4 letters + 6 or 7 digits; spaces, dashes, dots or a slash may separate the groups
+            var re = /(^|[^A-Z0-9])([A-Z]{4})[ \t.\-\/]*(\d{3})[ \t.\-]?(\d{3})(?:[ \t.\-\/]*(\d))?(?![A-Z0-9])/g;
+            var out = [], seen = {}, m;
+            text = text.toUpperCase();
+            while ((m = re.exec(text))) {
+                var n = m[2] + m[3] + m[4] + (m[5] || '');
+                if (!seen[n]) { seen[n] = true; out.push(n); }
+            }
+            return out;
+        }
+
+        function verdict(n) {
+            var d = checkDigit(n.slice(0, 10));
+            if (!/[UJZ]/.test(n.charAt(3))) return { ok: false, text: 'Not a container number: the 4th letter must be U, J or Z' };
+            if (n.length === 10) return { ok: false, text: 'Check digit missing: it should be ' + d };
+            if (Number(n.charAt(10)) === d) return { ok: true, text: 'Valid' };
+            return { ok: false, text: 'Wrong check digit: expected ' + d + '. One character is probably mistyped' };
+        }
+
+        function owner(n) {
+            var o = OWNERS[n.slice(0, 4)];
+            if (!o) return 'Not in our list';
+            if (o[0] === 'lease') return o[1] + ' (leasing company, the shipping line is on your booking)';
+            return o[1] + (o[2] ? ' (' + o[2] + ')' : '');
+        }
+
+        var input = document.getElementById('numbers');
+        var table = document.getElementById('results');
+        var body = table.querySelector('tbody');
+        var summary = document.getElementById('summary');
+        var copy = document.getElementById('copy');
+        var tsv = '';
+
+        function run() {
+            var list = find(input.value), valid = 0;
+            body.textContent = '';
+            tsv = 'Container\tNumber\tPrefix belongs to';
+            list.forEach(function (n) {
+                var v = verdict(n), o = owner(n), tr = document.createElement('tr');
+                if (v.ok) valid++;
+                [n, v.text, o].forEach(function (t, i) {
+                    var td = document.createElement('td');
+                    td.textContent = t;
+                    if (i === 1) td.className = v.ok ? 'ok' : 'bad';
+                    tr.appendChild(td);
+                });
+                body.appendChild(tr);
+                tsv += '\n' + [n, v.text, o].join('\t');
+            });
+            table.hidden = copy.hidden = !list.length;
+            copy.textContent = 'Copy results';
+            summary.textContent = list.length
+                ? list.length + (list.length === 1 ? ' number found, ' : ' numbers found, ') + valid + ' valid.'
+                : 'No container numbers found. A container number has 4 letters and 7 digits, e.g. MSCU1234566.';
+        }
+
+        document.getElementById('check').addEventListener('click', run);
+        document.getElementById('example').addEventListener('click', function () {
+            input.value = 'MSCU1234566\nCSQU 305438 3\nTGHU1234567\nMRKU2039987';
+            run();
+        });
+        copy.addEventListener('click', function () {
+            navigator.clipboard.writeText(tsv).then(function () { copy.textContent = 'Copied'; },
+                function () { copy.textContent = 'Copy failed'; });
+        });
+    })();
+    </script>
+    <script src="js/src-tag.js"></script>
+</body>
+
+</html>
