@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Track Shipping Containers with ChatGPT or Claude - Container Tracker</title>
+    <meta name="description" content="Connect ChatGPT or Claude to live container tracking and ask where your containers are, what arrives this week and which ones run out of free time. Setup steps and example questions.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Container Tracker">
+    <meta property="og:title" content="How to track shipping containers with ChatGPT or Claude">
+    <meta property="og:description" content="Connect ChatGPT or Claude to live container tracking and ask where your containers are, what arrives this week and which ones run out of free time. Setup steps and example questions.">
+    <meta property="og:url" content="https://get-ctms.com/track-containers-chatgpt-claude.html">
+    <meta property="og:image" content="https://get-ctms.com/img/claude-chat.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo/CTMS%20128x128.png" sizes="128x128">
+    <link rel="canonical" href="https://get-ctms.com/track-containers-chatgpt-claude.html">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Do I need a login for each shipping line?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. You need the container number and the name of the shipping line."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is it the same account as the Google Sheets add-on?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. ChatGPT and Claude share one CTMS account when you sign in with the same email. It is separate from Google Sheets, HubSpot, Salesforce and Shopify, with its own containers and plan."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can CTMS read my chats?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. It only sees the requests that ChatGPT or Claude sends to it, such as a container number and shipping line."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How fresh is the data?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "CTMS checks the shipping lines on its own while a container is moving. Each answer can include the date the carrier's data last changed."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which one is better for tracking, ChatGPT or Claude?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Both read the same CTMS data. Use the one you already work with."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        main h1,
+        main h2,
+        main h3 {
+            color: #2c3e50;
+        }
+
+        main h1 {
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        main h2 {
+            margin-top: 2em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        main a {
+            color: #007bff;
+        }
+
+        main li {
+            margin-bottom: 0.5em;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: #555;
+            margin: 0 0 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .shot {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .tab {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .tab h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .tab p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .addon-box {
+            background: #eef5ff;
+            border: 1px solid #c9dcff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .addon-box h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        table.milestones {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.milestones td {
+            border-bottom: 1px solid #eee;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        table.milestones td:first-child {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #2c3e50;
+        }
+
+        table.info {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        table.info th,
+        table.info td {
+            border-bottom: 1px solid #eee;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table.info th {
+            color: #2c3e50;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab ol {
+            padding-left: 1.2em;
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 12px 16px;
+            overflow-x: auto;
+        }
+    </style>
+    <!-- Cloudflare Web Analytics (cookie-free) -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0eae3dca722441dba1fba4c4c82d1ffe"}'></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Container Tracker</a>
+        <a href="index.html" style="text-decoration:none; color:#007bff;">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <article>
+            <h1>How to track shipping containers with ChatGPT or Claude</h1>
+            <p class="lead">Connect a tracking service once, then ask about your containers in your own words: where they
+                are, when they arrive, and which ones run out of free time.</p>
+            <p class="buttons"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0c58d94f488191ba5a49bdfb6b4b78" class="cta-button">Connect in ChatGPT</a>
+                <a href="https://claude.ai/directory/connectors/ctms-container-tracking" class="cta-button">Connect in Claude</a></p>
+            <p class="cta-note">CTMS is made by Container Tracker. Your first 10 containers are free, with no credit
+                card.</p>
+
+            <img src="img/claude-chat.webp" class="shot" width="770" height="324" loading="eager"
+                alt="A chat in Claude: a question about containers, answered with status and ETA from CTMS">
+
+            <h2>Can ChatGPT or Claude track a container without a connection?</h2>
+            <p>Not reliably. Tracking data sits behind each shipping line's own search page, so without a connection the
+                answer may be general, out of date or missing. They also don't keep following a container for you.</p>
+            <p>A connection solves this. CTMS checks the shipping lines and keeps the events of your containers. When you
+                ask, ChatGPT or Claude reads them from your CTMS account and answers with the status, the dates and when
+                the carrier's data last changed.</p>
+
+            <h2>How to connect</h2>
+            <div class="tabs">
+                <div class="tab">
+                    <h3>ChatGPT</h3>
+                    <ol>
+                        <li>Open <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0c58d94f488191ba5a49bdfb6b4b78">CTMS Container Tracking in ChatGPT</a>, or search for CTMS under
+                            Plugins.</li>
+                        <li>Click <strong>Connect</strong>.</li>
+                        <li>Sign in with a code sent to your email, or with Google.</li>
+                    </ol>
+                    <p><a href="getting-started-chatgpt.html">ChatGPT setup guide</a></p>
+                </div>
+                <div class="tab">
+                    <h3>Claude</h3>
+                    <ol>
+                        <li>Open <a href="https://claude.ai/directory/connectors/ctms-container-tracking">CTMS in the Claude directory</a>, or search for CTMS under Plugins.</li>
+                        <li>Add it and choose <strong>Connect</strong>.</li>
+                        <li>Sign in with a code sent to your email, or with Google.</li>
+                    </ol>
+                    <p><a href="getting-started-claude.html">Claude setup guide</a></p>
+                </div>
+            </div>
+            <p>Use the same email in both and you see the same containers. In a company workspace, an admin may have to
+                allow CTMS first.</p>
+
+            <h2>Start tracking</h2>
+            <p>Name the shipping line for every container. It is on your booking or bill of lading. You can paste up to
+                20 containers in one message:</p>
+            <pre class="formula">Track these containers:
+[container number] with MSC
+[container number] with Maersk
+[container number] with Hapag-Lloyd</pre>
+            <p>You should be asked to confirm before tracking starts. The first data usually arrives within a few
+                minutes, and CTMS keeps checking after that. Not sure about a number? Use the <a
+                    href="container-number-check.html">container number checker</a> first, because a wrong number can
+                use up one of your containers.</p>
+
+            <h2>What you can ask</h2>
+            <div class="table-wrap">
+            <table class="info">
+                <tr><th>You want to know</th><th>Ask</th></tr>
+                <tr><td>Where a container is</td><td>"Where is [container number]?"</td></tr>
+                <tr><td>What is coming</td><td>"What arrives in Rotterdam this week?"</td></tr>
+                <tr><td>Delays</td><td>"Has the ETA of [container number] slipped?"</td></tr>
+                <tr><td><a href="demurrage-detention-tracker.html">Demurrage and detention</a></td><td>"Which containers run out of free time before Friday?"</td></tr>
+                <tr><td>Your own terms</td><td>"Our MSC contract gives 14 free days in Hamburg, calendar days. Save that."</td></tr>
+                <tr><td>A customer update</td><td>"Write a short email to my customer about the delay of [container number]."</td></tr>
+            </table>
+            </div>
+
+            <h2>What it can't do</h2>
+            <ul>
+                <li><strong>Other shipping lines.</strong> It works with MSC, Maersk, Hapag-Lloyd, CMA CGM, ONE, Yang Ming, Evergreen, PIL and SCI. Containers with other lines, such as
+                    COSCO, HMM or ZIM, can't be tracked in ChatGPT or Claude. In <a
+                        href="track-containers-google-sheets.html">Google Sheets</a> you can add them by hand.</li>
+                <li><strong>Messages in the chat.</strong> CTMS answers when you ask. It can't write to you in ChatGPT or
+                    Claude when something changes.</li>
+                <li><strong>Exact charges.</strong> The last free day is an estimate from the free days you save. Your
+                    carrier, terminal or port decides what you pay.</li>
+            </ul>
+            <p>ChatGPT and Claude can make mistakes when they write an answer. For an important decision, check the date
+                with the shipping line.</p>
+
+            <div class="addon-box">
+                <h2>Try it with your own containers</h2>
+                <p>10 containers are free in total. <a href="index.html#pricing">Pro is $15 a month</a> for 20 new
+                    containers every month.</p>
+                <p class="buttons"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0c58d94f488191ba5a49bdfb6b4b78" class="cta-button">Connect in ChatGPT</a>
+                    <a href="https://claude.ai/directory/connectors/ctms-container-tracking" class="cta-button">Connect in Claude</a></p>
+            </div>
+
+            <h2>Questions</h2>
+            <h3>Do I need a login for each shipping line?</h3>
+            <p>No. You need the container number and the name of the shipping line.</p>
+            <h3>Is it the same account as the Google Sheets add-on?</h3>
+            <p>No. ChatGPT and Claude share one CTMS account when you sign in with the same email. It is separate from Google Sheets, HubSpot, Salesforce and Shopify, with its own containers and plan.</p>
+            <h3>Can CTMS read my chats?</h3>
+            <p>No. It only sees the requests that ChatGPT or Claude sends to it, such as a container number and shipping line.</p>
+            <h3>How fresh is the data?</h3>
+            <p>CTMS checks the shipping lines on its own while a container is moving. Each answer can include the date the carrier's data last changed.</p>
+            <h3>Which one is better for tracking, ChatGPT or Claude?</h3>
+            <p>Both read the same CTMS data. Use the one you already work with.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025&ndash;2026 Container Tracker. All rights reserved.</p>
+        <p>
+            <a href="container-tracking-template.html">Free spreadsheet template</a>
+            <a href="container-number-check.html">Container number checker</a>
+        </p>
+        <p>
+            <a href="privacy.html">Privacy Policy (Google Workspace)</a>
+            <a href="terms.html">Terms of Service (Google Workspace)</a>
+        </p>
+    </footer>
+
+    <script src="js/src-tag.js"></script>
+</body>
+
+</html>
