@@ -1,6 +1,6 @@
 # Privacy Policy for Container Tracker (Shopify App)
 
-**Last Updated:** December 22, 2026
+**Last Updated:** December 31, 2026
 
 Container Tracker has created this Privacy Policy to explain how we collect, use, and share information when you install and use the Container Tracker app on your Shopify store. By using this App, you agree to the collection and use of information in accordance with this policy.
 
@@ -18,6 +18,7 @@ To provide the tracking service, we store:
 *   **Order Links:** The IDs of the orders or draft orders you link a container to. We store the ID only, not the order contents.
 *   **Tracking Events:** The milestones we collect from the carriers, and the events you add yourself (manually or by importing a screenshot).
 *   **Plan Usage:** Usage counts for your plan (for example, how many containers you track and how many AI features you use).
+*   **App Usage:** Which steps your store takes in the App (for example, a page opened, the tracking form submitted and its result, or an error), with the time and your store domain. We use this to find problems and improve the App. This usage log contains no container numbers, no text you type and no staff names, and is kept for 30 days.
 
 ### C. No Customer (Buyer) Data
 The App does not request access scopes to your customers, orders or products. We **do not** read, collect or store data about your customers (buyers), the contents of your orders, or any payment data. Billing for paid plans is handled entirely by Shopify.
