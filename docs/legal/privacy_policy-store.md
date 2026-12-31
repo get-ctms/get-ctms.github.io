@@ -18,7 +18,7 @@ To provide the tracking service, we store:
 *   **Order Links:** The IDs of the orders or draft orders you link a container to. We store the ID only, not the order contents.
 *   **Tracking Events:** The milestones we collect from the carriers, and the events you add yourself (manually or by importing a screenshot).
 *   **Plan Usage:** Usage counts for your plan (for example, how many containers you track and how many AI features you use).
-*   **App Usage:** Which steps your store takes in the App (for example, a page opened, the tracking form submitted and its result, or an error), with the time and your store domain. We use this to find problems and improve the App. This usage log contains no container numbers, no text you type and no staff names, and is kept for 30 days.
+*   **App Usage:** Which steps your store takes in the App (for example, a page opened, the tracking form submitted and its result, or an error), with the time and your store domain. We use this to find problems and improve the App. This usage log contains no container numbers, no text you type and no staff names. Entries are deleted automatically after 90 days.
 
 ### C. No Customer (Buyer) Data
 The App does not request access scopes to your customers, orders or products. We **do not** read, collect or store data about your customers (buyers), the contents of your orders, or any payment data. Billing for paid plans is handled entirely by Shopify.
@@ -60,7 +60,7 @@ We are committed to managing your data responsibly.
 
 *   **While Installed:** Your store information and tracking history are stored for as long as the App is installed on your store.
 *   **Uninstalling:** When you uninstall the App, we stop tracking your containers. If you reinstall the App before your data is deleted, tracking resumes.
-*   **Automatic Deletion:** 48 hours after you uninstall the App, Shopify sends us a data deletion request for your store. We then delete all data associated with your store, within 30 days at the latest.
+*   **Automatic Deletion:** 48 hours after you uninstall the App, Shopify sends us a data deletion request for your store. We then delete all data associated with your store, within 30 days at the latest. Technical logs, including the usage log, are not part of this deletion: their entries are deleted automatically 90 days after they were written.
 *   **Customer Data Requests:** Because we store no data about your customers, Shopify's customer data requests and customer deletion requests do not concern any data held by us.
 *   **AI Processing Data:** Data sent to our AI service (summaries or screenshots) is not retained by the AI provider for model training and is not stored by us after the session is complete. The resulting tracking events you choose to save are stored with your tracking history.
 *   **Export or Deletion on Request:** You have the right to request a copy of your data, or the deletion of your account and all associated data, at any time. To do so, please contact us at **support@get-ctms.com**. We will process data deletion requests within 3 business days.
